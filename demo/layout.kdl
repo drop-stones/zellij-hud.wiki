@@ -1,0 +1,5 @@
+// Demo layout for zellij-hud recording
+// Assumes zellij-hud is already configured in your zellij config.kdl via load_plugins
+layout {
+    pane
+}
