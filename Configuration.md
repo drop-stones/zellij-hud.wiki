@@ -3,8 +3,8 @@
 All settings are optional. Place them inside the plugin block:
 
 ```kdl
-load_plugins {
-    "file:/path/to/zellij-hud.wasm" {
+plugins {
+    zellij-hud location="https://github.com/drop-stones/zellij-hud/releases/latest/download/zellij-hud.wasm" {
         theme "catppuccin-mocha"
         format_left "{mode} | {session} | {tabs}"
         format_right "{cwd} | {date} | {time}"
@@ -13,13 +13,17 @@ load_plugins {
         base_mode "auto"
     }
 }
+
+load_plugins {
+    "zellij-hud"
+}
 ```
 
 ## General
 
 | Key | Default | Description |
 |-----|---------|-------------|
-| `theme` | `"tokyonight"` | Theme preset (`tokyonight`, `catppuccin-mocha`, `nord`, `gruvbox-dark`) |
+| `theme` | `"system"` | Theme preset (`system`, `tokyonight`, `catppuccin-mocha`, `nord`, `gruvbox-dark`) |
 | `format_left` | `"{session} \| {mode} \| {tabs}"` | Left side format string |
 | `format_right` | `"{cwd} \| {memory} \| {date} \| {time}"` | Right side format string |
 | `separator` | `"│"` | Separator character between segments |
@@ -42,12 +46,12 @@ load_plugins {
 
 ## Base Mode
 
-The base mode determines when the HUD hides. Set to `"auto"` (default) to use zellij's `default_mode` setting, or override explicitly:
+The base mode determines when the HUD hides. Set to `"auto"` (default) to auto-detect from keybindings (the mode that other modes switch back to most frequently), or override explicitly:
 
 ```kdl
 base_mode "locked"   // for locked-centric keybind setups
 base_mode "normal"   // for normal-centric keybind setups
-base_mode "auto"     // use zellij's default_mode (default)
+base_mode "auto"     // auto-detect from keybindings (default)
 ```
 
 ## Color Overrides
@@ -57,7 +61,7 @@ Colors accept hex values (`#RRGGBB`) or palette names (`fg`, `dim`, `red`, `gree
 ### Priority
 
 ```
-color_* override > palette_* override > theme preset > tokyonight default
+color_* override > palette_* override > theme preset > system default
 ```
 
 ### Status bar colors
@@ -107,12 +111,16 @@ color_* override > palette_* override > theme preset > tokyonight default
 Override individual palette colors without switching themes:
 
 ```kdl
-load_plugins {
-    "file:/path/to/zellij-hud.wasm" {
+plugins {
+    zellij-hud location="https://github.com/drop-stones/zellij-hud/releases/latest/download/zellij-hud.wasm" {
         theme "tokyonight"
         palette_orange "#e0af68"
         palette_dim "#3b4261"
     }
+}
+
+load_plugins {
+    "zellij-hud"
 }
 ```
 
