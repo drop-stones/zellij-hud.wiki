@@ -1,6 +1,6 @@
 # Themes
 
-Themes provide the 12-color palette and mode accent colors. Style presets (which control layout and widget styles) are separate — see [Configuration](Configuration#style-presets).
+Themes provide the 12-color [palette](#palette) and [mode accent colors](#mode-accent-colors). Style presets (which control layout and widget styles) are separate — see [Styles](Styles).
 
 ## Presets
 
@@ -24,7 +24,7 @@ load_plugins {
 }
 ```
 
-## System theme
+### System theme
 
 The default `system` theme automatically derives its palette from your zellij theme configuration. No additional setup is needed — it works with any zellij theme.
 
@@ -50,7 +50,7 @@ Each theme defines 12 colors:
 | `cyan` | |
 | `orange` | |
 
-## Palette overrides
+### Palette overrides
 
 Override individual palette colors without switching themes:
 
@@ -78,7 +78,7 @@ palette_* override > theme preset > system default
 
 ## Mode accent colors
 
-Per-mode accent color. Widgets using `"accent"` in their fg/bg change color based on the current mode. See [Color values](Configuration#color-values) for all color types.
+Per-mode accent color. Widgets using `"accent"` as a [color value](Color-Values) change color based on the current mode.
 
 ```kdl
 mode_accent_normal "blue"

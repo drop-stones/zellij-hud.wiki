@@ -1,10 +1,6 @@
-# Widgets
+# Built-in Widgets
 
-Widgets are the building blocks of the status bar. They are referenced by `{NAME}` tokens in [format strings](Configuration#layout).
-
-## Widget style keys
-
-All widgets share a common set of style keys:
+All widgets share a common set of style keys. [Color values](Color-Values) are accepted for `_fg` and `_bg` keys.
 
 ```
 {widget}_fg "{color}"          // foreground color
@@ -12,11 +8,9 @@ All widgets share a common set of style keys:
 {widget}_attr "{decorations}"  // "bold", "italic", "bold,italic", or ""
 ```
 
-Some widgets also have a `_format` key — a template string with placeholders specific to that widget. See [Color values](Configuration#color-values) for accepted color types.
+Some widgets also have a `_format` key — a template string with placeholders specific to that widget.
 
-## Built-in widgets
-
-### mode
+## mode
 
 | Key | Default (simple) | Description |
 |-----|-------------------|-------------|
@@ -46,7 +40,7 @@ mode_content_tmux "󰰣 TMUX"
 
 Style presets may override these (e.g., minimal uses lowercase: `"󰍀 normal"`).
 
-### session
+## session
 
 | Key | Default (simple) | Description |
 |-----|-------------------|-------------|
@@ -55,7 +49,7 @@ Style presets may override these (e.g., minimal uses lowercase: `"󰍀 normal"`)
 | `session_attr` | `""` | Text decoration |
 | `session_format` | `" 󰆍 {name} "` | Format template (`{name}` placeholder) |
 
-### tabs
+## tabs
 
 | Key | Default (simple) | Description |
 |-----|-------------------|-------------|
@@ -82,7 +76,7 @@ Style presets may override these (e.g., minimal uses lowercase: `"󰍀 normal"`)
 
 **Tab format placeholders**: `{name}`, `{index}`, `{sync_indicator}`, `{fullscreen_indicator}`, plus `{WIDGET_NAME}` references for powerline arrows.
 
-#### Tab sub-placeholder styles
+### Tab sub-placeholder styles
 
 Each tab sub-placeholder (index, name, sync, fullscreen) can have its own style override and format template. When a style override has empty fields, those fields inherit from the parent tab style.
 
@@ -126,7 +120,7 @@ Each tab sub-placeholder (index, name, sync, fullscreen) can have its own style 
 | `tab_active_fullscreen_format` | `" {content} "` | Active fullscreen format (`{content}` placeholder) |
 | `tab_inactive_fullscreen_format` | `" {content} "` | Inactive fullscreen format |
 
-### cwd
+## cwd
 
 | Key | Default (simple) | Description |
 |-----|-------------------|-------------|
@@ -136,68 +130,3 @@ Each tab sub-placeholder (index, name, sync, fullscreen) can have its own style 
 | `cwd_format` | `" 󰉋 {cwd} "` | Format template (`{cwd}` placeholder) |
 
 When the current directory is `$HOME`, it is displayed as `~`.
-
-## User-defined widgets
-
-### Command widget
-
-Runs a shell command and displays its output.
-
-```kdl
-NAME_command "..."          // shell command to run
-NAME_fg "..."
-NAME_bg ""
-NAME_attr ""
-NAME_format "{stdout}"      // template with {stdout}, {exit_code} placeholders
-NAME_interval "10"          // execution interval in seconds
-```
-
-Hidden when the command fails (exit_code != 0) or stdout is empty.
-
-Legacy `command_NAME_*` prefix is also accepted.
-
-**Preset command widgets** (defined by style preset, overridable): `time`, `date`, `memory`, `git_branch`
-
-### Text widget
-
-Displays static text.
-
-```kdl
-NAME_content "..."          // static content string
-NAME_fg "..."
-NAME_bg ""
-NAME_attr ""
-NAME_format "{content}"     // template with {content} placeholder
-```
-
-Legacy `text_NAME_*` prefix is also accepted.
-
-**Preset text widgets** (defined by style preset, overridable):
-
-| Style | Widgets |
-|-------|---------|
-| simple | `sep` (thin `\|` divider) |
-| powerline | `pl_right`, `pl_left`, `pl_thin` (arrow separators), `ta_in`, `ta_out`, `ti_in`, `ti_out` (tab arrows) |
-| bubble | `pill_left`, `pill_right` (pill edges), `gap` (spacer), `sess_icon`, `cwd_icon`, `git_icon`, `mem_icon`, `time_icon`, `date_icon` (icon badges) |
-| minimal | *(none)* |
-
-### Widget type detection
-
-- `NAME_command` key present → command widget
-- `NAME_content` key present → text widget
-- Widget names must not match reserved prefixes: `mode`, `session`, `tab_active`, `tab_inactive`, `tabs`, `cwd`, `bar`, `tooltip`, `palette`, `format`, `enable`, `theme`, `style`, `base_mode`, `mode_accent`, `mode_content`
-
-## Tooltip
-
-| Key | Default | Description |
-|-----|---------|-------------|
-| `tooltip_key_color` | `"cyan"` | Keybinding color |
-| `tooltip_separator_color` | `"dim"` | Separator arrow color |
-| `tooltip_description_color` | `"fg"` | Action description color |
-| `tooltip_mode_color` | `"accent"` | Mode name color |
-| `tooltip_bg` | `""` | Tooltip background |
-| `tooltip_border_color` | `"dim"` | Border color |
-| `tooltip_separator` | `"➜"` | Separator character between key and description |
-| `tooltip_position` | `"bottom-right"` | Position: `"bottom-right"`, `"bottom-left"`, `"top-right"`, `"top-left"` |
-| `tooltip_title` | `"{mode}"` | Title text |
-| `tooltip_border` | `"true"` | Show border |
