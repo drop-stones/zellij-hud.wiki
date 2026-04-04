@@ -1,0 +1,5 @@
+- [Home](Home)
+- [Configuration](Configuration)
+  - [Themes](Themes)
+  - [Widgets](Widgets)
+- [Architecture](Architecture)
