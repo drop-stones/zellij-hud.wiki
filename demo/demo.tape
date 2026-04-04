@@ -2,10 +2,11 @@
 # Records mode switching: HUD and Tooltip appear/disappear on mode change
 #
 # Prerequisites:
-#   - zellij-hud configured in your zellij config.kdl via load_plugins
-#   - vhs installed (nix-config includes it in dev/vhs)
+#   - vhs installed
+#   - tokyonight-night theme available in zellij themes
 #
 # Usage:
+#   cd zellij-hud.wiki
 #   vhs demo/demo.tape
 
 Output demo/demo.gif
@@ -44,18 +45,6 @@ Type "p"
 Sleep 1s
 Type "s"
 Sleep 1.5s
-
-# Ctrl+g → normal, move focus between panes
-Ctrl+g
-Sleep 0.5s
-Type "h"
-Sleep 0.5s
-Type "l"
-Sleep 0.5s
-Type "j"
-Sleep 0.5s
-Escape
-Sleep 1s
 
 # Ctrl+g → normal, t → tab mode, n → new tab (auto returns to locked)
 Ctrl+g
