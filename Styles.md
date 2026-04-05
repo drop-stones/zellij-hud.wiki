@@ -10,6 +10,7 @@ Style presets control format strings, widget styles, and default text widgets. A
 | **minimal** | Dotbar style with mode left, tabs centered, time right |
 | **powerline** | Triangle arrow separators with colored backgrounds |
 | **bubble** | Rounded pill segments with two-tone icon badges |
+| **custom** | Blank slate — empty format strings, no decorative text widgets. Only [built-in widgets](Built-in-Widgets) are available. Build your layout from scratch |
 
 ![simple](https://raw.githubusercontent.com/wiki/drop-stones/zellij-hud/screenshots/simple.png)
 ![minimal](https://raw.githubusercontent.com/wiki/drop-stones/zellij-hud/screenshots/minimal.png)

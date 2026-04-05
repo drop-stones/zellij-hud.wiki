@@ -33,6 +33,7 @@ The base mode (when the HUD hides) is auto-detected from keybindings — the mos
   - [Themes](Themes) — theme presets, palette, palette overrides, mode accent colors
 - [Status Bar](Status-Bar) — status bar configuration
   - [Styles](Styles) — style presets, layout format strings
-  - [Built-in Widgets](Built-in-Widgets) — mode, session, tabs, cwd
-  - [User-Defined Widgets](User-Defined-Widgets) — command and text widgets
+  - [Widget Types](Widget-Types) — text and command widget type definitions
+  - [Built-in Widgets](Built-in-Widgets) — mode, session, tabs, cwd, time, date, memory, git_branch
+  - [Custom Widgets](Custom-Widgets) — define your own widgets
 - [Tooltip](Tooltip) — which-key tooltip configuration

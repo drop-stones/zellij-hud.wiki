@@ -1,27 +1,19 @@
 # Built-in Widgets
 
-All widgets share a common set of style keys. [Color values](Color-Values) are accepted for `_fg` and `_bg` keys.
-
-```
-{widget}_fg "{color}"          // foreground color
-{widget}_bg "{color}"          // background color (empty = inherit bar_bg)
-{widget}_attr "{decorations}"  // "bold", "italic", "bold,italic", or ""
-```
-
-Some widgets also have a `_format` key — a template string with placeholders specific to that widget.
+Built-in widgets follow the same [widget types](Widget-Types) as user-defined ones. This page documents each built-in widget's specific placeholders and defaults.
 
 ## mode
 
-| Key | Default (simple) | Description |
-|-----|-------------------|-------------|
-| `mode_fg` | `"accent"` | Foreground color |
-| `mode_bg` | `""` | Background color |
-| `mode_attr` | `"bold"` | Text decoration |
-| `mode_format` | `" {content} "` | Format template (`{content}` placeholder) |
-
-Per-mode display text (overridable per mode):
+Displays the current input mode. Format placeholder `{content}` is replaced by the per-mode display text.
 
 ```kdl
+// Defaults (simple)
+mode_fg "accent"
+mode_bg ""
+mode_attr "bold"
+mode_format " {content} "
+
+// Per-mode display text
 mode_content_normal "󰍀 NORMAL"
 mode_content_locked "󰌾 LOCKED"
 mode_content_pane "󰘖 PANE"
@@ -38,95 +30,162 @@ mode_content_prompt "󰘥 PROMPT"
 mode_content_tmux "󰰣 TMUX"
 ```
 
-Style presets may override these (e.g., minimal uses lowercase: `"󰍀 normal"`).
+Style presets may override display text (e.g., minimal uses lowercase: `"󰍀 normal"`).
 
 ## session
 
-| Key | Default (simple) | Description |
-|-----|-------------------|-------------|
-| `session_fg` | `"cyan"` | Foreground color |
-| `session_bg` | `""` | Background color |
-| `session_attr` | `""` | Text decoration |
-| `session_format` | `" 󰆍 {name} "` | Format template (`{name}` placeholder) |
+Displays the zellij session name. Format placeholder: `{name}`.
+
+```kdl
+// Defaults (simple)
+session_fg "cyan"
+session_bg ""
+session_attr ""
+session_format " 󰆍 {name} "
+```
 
 ## tabs
 
-| Key | Default (simple) | Description |
-|-----|-------------------|-------------|
-| `tab_active_fg` | `"fg"` | Active tab foreground |
-| `tab_active_bg` | `""` | Active tab background |
-| `tab_active_attr` | `"bold"` | Active tab decoration |
-| `tab_inactive_fg` | `"dim"` | Inactive tab foreground |
-| `tab_inactive_bg` | `""` | Inactive tab background |
-| `tab_inactive_attr` | `""` | Inactive tab decoration |
-| `tab_format` | `" {name}"` | Tab format (fallback for both active/inactive) |
-| `tab_active_format` | | Overrides `tab_format` for active tabs |
-| `tab_inactive_format` | | Overrides `tab_format` for inactive tabs |
-| `tab_sync_indicator` | `"🔗"` | Sync indicator character |
-| `tab_fullscreen_indicator` | `"⛶"` | Fullscreen indicator character |
+Renders the tab list. Each tab is rendered using the active or inactive format template.
 
-**Inter-tab separator** (rendered between consecutive tabs):
+### Tab format placeholders
 
-| Key | Default | Description |
-|-----|---------|-------------|
-| `tab_separator` | `""` | Separator text (e.g., `" • "` for minimal) |
-| `tab_separator_fg` | `"dim"` | Separator foreground |
-| `tab_separator_bg` | `""` | Separator background |
-| `tab_separator_attr` | `""` | Separator decoration |
+- `{name}` — tab name
+- `{index}` — tab index (1-based)
+- `{sync_indicator}` — shown when tab input is synced
+- `{fullscreen_indicator}` — shown when a pane is fullscreen
 
-**Tab format placeholders**: `{name}`, `{index}`, `{sync_indicator}`, `{fullscreen_indicator}`, plus `{WIDGET_NAME}` references for powerline arrows.
+```kdl
+// Defaults (simple)
+tab_active_fg "fg"
+tab_active_bg ""
+tab_active_attr "bold"
+tab_inactive_fg "dim"
+tab_inactive_bg ""
+tab_inactive_attr ""
+tab_format " {name}{fullscreen_indicator}{sync_indicator}"
+// tab_active_format   — overrides tab_format for active tabs
+// tab_inactive_format — overrides tab_format for inactive tabs
+tab_sync_indicator "🔗"
+tab_fullscreen_indicator "⛶"
+```
 
-### Tab sub-placeholder styles
+### Sub-widgets
 
-Each tab sub-placeholder (index, name, sync, fullscreen) can have its own style override and format template. When a style override has empty fields, those fields inherit from the parent tab style.
+The sub-placeholders (`{index}`, `{name}`, `{sync_indicator}`, `{fullscreen_indicator}`) are each [text widgets](Widget-Types#text-widget) with active/inactive variants. They use `{content}` as the format placeholder, where `{content}` is the resolved value of the parent placeholder.
 
-**Index**:
+When a sub-widget has empty style fields, those fields **inherit from the parent tab style**.
 
-| Key | Default | Description |
-|-----|---------|-------------|
-| `tab_active_index_fg` | | Active index foreground |
-| `tab_active_index_bg` | | Active index background |
-| `tab_active_index_attr` | | Active index decoration |
-| `tab_active_index_format` | | Active index format (`{content}` placeholder) |
-| `tab_inactive_index_fg` | | Inactive index foreground |
-| `tab_inactive_index_bg` | | Inactive index background |
-| `tab_inactive_index_attr` | | Inactive index decoration |
-| `tab_inactive_index_format` | | Inactive index format |
+```kdl
+// Example: powerline-style tab index badge
+tab_active_index_fg "bg"
+tab_active_index_bg "blue"
+tab_active_index_attr "bold"
+tab_active_index_format "{content} "
 
-**Name**:
+tab_inactive_index_fg "bg"
+tab_inactive_index_bg "dim"
+tab_inactive_index_attr ""
+tab_inactive_index_format "{content} "
+```
 
-| Key | Default | Description |
-|-----|---------|-------------|
-| `tab_active_name_format` | | Active name format (`{content}` placeholder) |
-| `tab_inactive_name_format` | | Inactive name format |
+Default sub-widget styles (simple):
 
-**Sync indicator**:
+```kdl
+// Sync indicator — accent colored on active tabs
+tab_active_sync_fg "accent"
+tab_active_sync_bg ""
+tab_active_sync_attr ""
+tab_active_sync_format " {content} "
+tab_inactive_sync_format " {content} "
 
-| Key | Default | Description |
-|-----|---------|-------------|
-| `tab_active_sync_fg` | `"accent"` | Active sync foreground |
-| `tab_active_sync_bg` | `""` | Active sync background |
-| `tab_active_sync_attr` | `""` | Active sync decoration |
-| `tab_active_sync_format` | `" {content} "` | Active sync format (`{content}` placeholder) |
-| `tab_inactive_sync_format` | `" {content} "` | Inactive sync format |
+// Fullscreen indicator — same pattern as sync
+tab_active_fullscreen_fg "accent"
+tab_active_fullscreen_bg ""
+tab_active_fullscreen_attr ""
+tab_active_fullscreen_format " {content} "
+tab_inactive_fullscreen_format " {content} "
+```
 
-**Fullscreen indicator**:
+### Inter-tab separator
 
-| Key | Default | Description |
-|-----|---------|-------------|
-| `tab_active_fullscreen_fg` | `"accent"` | Active fullscreen foreground |
-| `tab_active_fullscreen_bg` | `""` | Active fullscreen background |
-| `tab_active_fullscreen_attr` | `""` | Active fullscreen decoration |
-| `tab_active_fullscreen_format` | `" {content} "` | Active fullscreen format (`{content}` placeholder) |
-| `tab_inactive_fullscreen_format` | `" {content} "` | Inactive fullscreen format |
+A [text widget](Widget-Types#text-widget) rendered between consecutive tabs.
+
+```kdl
+// Defaults (simple) — empty, so no separator
+tab_separator_content ""
+tab_separator_fg "dim"
+tab_separator_bg ""
+tab_separator_attr ""
+
+// Example: minimal style uses dot separator
+// tab_separator_content " • "
+```
 
 ## cwd
 
-| Key | Default (simple) | Description |
-|-----|-------------------|-------------|
-| `cwd_fg` | `"cyan"` | Foreground color |
-| `cwd_bg` | `""` | Background color |
-| `cwd_attr` | `""` | Text decoration |
-| `cwd_format` | `" 󰉋 {cwd} "` | Format template (`{cwd}` placeholder) |
+Displays the current working directory (basename). Shows `~` when the directory is `$HOME`. Format placeholder: `{cwd}`.
 
-When the current directory is `$HOME`, it is displayed as `~`.
+```kdl
+// Defaults (simple)
+cwd_fg "cyan"
+cwd_bg ""
+cwd_attr ""
+cwd_format " 󰉋 {cwd} "
+```
+
+## time
+
+Displays the current time. Format placeholder: `{stdout}`.
+
+```kdl
+// Defaults
+// command: date +%H:%M
+// interval: 1
+time_fg "blue"
+time_bg ""
+time_attr ""
+time_format " 󰔛 {stdout} "
+```
+
+## date
+
+Displays the current date. Format placeholder: `{stdout}`.
+
+```kdl
+// Defaults
+// command: date +"%b %d"
+// interval: 60
+date_fg "magenta"
+date_bg ""
+date_attr ""
+date_format " 󰃭 {stdout} "
+```
+
+## memory
+
+Displays memory usage. Format placeholder: `{stdout}`.
+
+```kdl
+// Defaults
+// command: free | awk '/Mem:/{printf "%.0f%%", $3/$2*100}'
+// interval: 5
+memory_fg "green"
+memory_bg ""
+memory_attr ""
+memory_format " 󰍛 {stdout} "
+```
+
+## git_branch
+
+Displays the current git branch. Hidden when not in a git repository. Format placeholder: `{stdout}`.
+
+```kdl
+// Defaults
+// command: git rev-parse --abbrev-ref HEAD 2>/dev/null
+// interval: 10
+git_branch_fg "orange"
+git_branch_bg ""
+git_branch_attr ""
+git_branch_format "  {stdout} "
+```

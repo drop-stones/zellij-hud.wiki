@@ -12,6 +12,7 @@ Themes provide the 12-color [palette](#palette) and [mode accent colors](#mode-a
 | `nord` | [Nord](https://www.nordtheme.com/) |
 | `gruvbox-dark` | [Gruvbox Dark](https://github.com/morhetz/gruvbox) |
 
+
 ```kdl
 plugins {
     zellij-hud location="https://github.com/drop-stones/zellij-hud/releases/latest/download/zellij-hud.wasm" {
