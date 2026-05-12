@@ -2,6 +2,8 @@
 
 The which-key tooltip displays context-aware keybinding hints. It appears alongside the [status bar](Status-Bar) when you switch modes and dynamically resizes based on the number of keybindings.
 
+The tooltip is automatically hidden during text input modes (`RenameTab`, `RenamePane`, `EnterSearch`) so the keybinding hints don't obscure what you're typing.
+
 See [Color Values](Color-Values) for accepted color types.
 
 | Key | Default | Description |

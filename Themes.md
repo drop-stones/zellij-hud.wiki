@@ -29,8 +29,10 @@ load_plugins {
 
 The default `system` theme automatically derives its palette from your zellij theme configuration. No additional setup is needed — it works with any zellij theme.
 
-- `bg` is mapped from zellij's `ribbon_unselected.base` (which corresponds to `palette.black` in zellij config)
+- `fg` is mapped from zellij's `text_unselected.base`, `bg` from `text_unselected.background`
+- `dim` is derived from `fg` (50% brightness)
 - `surface` and `surface_bright` are auto-computed from `bg` via lightness adjustment (+10 and +20 respectively)
+- Accent colors (`red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `orange`) are mapped from zellij's `StyleDeclaration` fields (e.g. `exit_code_error.base`, `exit_code_success.base`, `ribbon_unselected.emphasis_2`)
 
 ## Palette
 
