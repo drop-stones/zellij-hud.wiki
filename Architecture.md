@@ -2,20 +2,19 @@
 
 ## Overview
 
-zellij-hud is a single WASM binary (`zellij-tile = "0.44.0"`) that runs in three roles simultaneously. The roles communicate via zellij's plugin messaging system.
+zellij-hud is a single WASM binary (`zellij-tile = "0.46.0"`) that runs in three roles. The status bar (HUD) and the tooltip are zellij **info popups**: unfocused overlays that only the client who opened them can see.
 
 ```
 ┌──────────────────────────────────────────────────┐
-│ zellij                                           │
+│ zellij (one client)                              │
 │                                                  │
-│  ┌──────────┐   spawns   ┌────────────────────┐  │
-│  │  Daemon  │──────────→ │   HUD (floating)   │  │
-│  │ (hidden) │──────┐     │   borderless h=1   │  │
+│  ┌──────────┐   opens    ┌────────────────────┐  │
+│  │  Daemon  │──────────→ │  Tooltip (popup)   │  │
+│  │(background)──────┐    │  above the HUD     │  │
 │  └──────────┘      │     └────────────────────┘  │
-│                    │                             │
 │                    └───→ ┌────────────────────┐  │
-│                          │ Tooltip (floating) │  │
-│                          │ bottom-right       │  │
+│                          │   HUD (popup)      │  │
+│                          │   bottom row       │  │
 │                          └────────────────────┘  │
 └──────────────────────────────────────────────────┘
 ```
@@ -24,24 +23,24 @@ zellij-hud is a single WASM binary (`zellij-tile = "0.44.0"`) that runs in three
 
 ### Daemon
 
-Loaded by the user via `load_plugins`. Immediately hides itself and listens for mode changes. When the user switches away from the base mode, the Daemon spawns HUD and Tooltip panes. It never becomes visible.
+Loaded via `load_plugins`. zellij runs one Daemon instance per connected client, in the background. When its client switches away from the base mode, the Daemon opens the tooltip and the HUD as popups through the `zellij-hud` alias. It also runs the command widgets (`time`, `git_branch`, ...) and forwards their output and the current directory to the HUD.
 
 ### HUD
 
-A borderless floating pane (height = 1 row) that displays the status bar. Renders [widgets](Built-in-Widgets) according to [format strings](Styles#layout). Automatically follows the active tab. Closes itself when the user returns to the base mode.
+An info popup on the bottom row that displays the status bar. Renders [widgets](Built-in-Widgets) according to [format strings](Styles#layout). Closes itself when its client returns to the base mode.
 
 ### Tooltip
 
-A floating pane that displays context-aware keybinding hints for the current mode. Dynamically resizes based on the number of keybindings. Closes itself on base mode.
+An info popup with context-aware keybinding hints for the current mode, stacked right above the HUD. Resizes itself on mode changes and closes itself on the base mode.
 
-## Why three roles?
+## Why popups?
 
-zellij's plugin API has constraints that prevent a single pane from acting as a passive status bar:
+- **They never take focus**: `show_self(true)` would steal focus, which a passive display must not do.
+- **They follow the client**: zellij carries info popups to whichever tab the client switches to. Floating panes, used before 0.3.0, belong to a single tab and had to move themselves after every tab switch, which flickered.
+- **They are per client**: each client sees only its own HUD and tooltip in a shared session.
 
-- **`show_self(true)` steals focus** — unusable for passive display that shouldn't interrupt the user
-- **`hide_self()` blocks event delivery** — a hidden plugin stops receiving mode changes, so the daemon must be a separate instance from the display panes
-- **`pipe_message_to_plugin` with `zellij:OWN_URL`** spawns a new instance of the same plugin without stealing focus — this is how the Daemon creates HUD and Tooltip
+zellij's popup API cannot open "itself" by URL, so the Daemon opens its popups through the plugin alias. This is why the alias must be named `zellij-hud`.
 
 ## Permissions
 
-The plugin requires: `ReadApplicationState`, `ChangeApplicationState`, `MessageAndLaunchOtherPlugins`, `RunCommands`. These are requested automatically on first load.
+The plugin requires `ReadApplicationState`, `ChangeApplicationState`, `MessageAndLaunchOtherPlugins` and `RunCommands`. zellij asks for them on first load; the popups reuse the same grant.

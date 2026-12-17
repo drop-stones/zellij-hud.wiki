@@ -1,6 +1,6 @@
 # Status Bar
 
-The floating status bar displays session info, mode indicator, tabs, and other widgets. It appears when you switch away from the base mode and hides when you return.
+The status bar displays session info, mode indicator, tabs, and other widgets on the bottom row of the screen. It appears when you switch away from the base mode and hides when you return.
 
 - [Styles](Styles) — style presets and layout format strings
 - [Widget Types](Widget-Types) — text and command widget type definitions

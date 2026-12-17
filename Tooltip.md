@@ -2,7 +2,7 @@
 
 The which-key tooltip displays context-aware keybinding hints. It appears alongside the [status bar](Status-Bar) when you switch modes and dynamically resizes based on the number of keybindings.
 
-The tooltip is automatically hidden during text input modes (`RenameTab`, `RenamePane`, `EnterSearch`) so the keybinding hints don't obscure what you're typing.
+With a bottom `tooltip_position` the tooltip sits right above the status bar; with a top position it sits in that top corner. It stays visible in text input modes (renaming a tab, pane or session, entering a search term) and lists the few keys available there. When back keys lead to different modes they are shown separately, e.g. `⎋ +tab  ⏎ +locked`.
 
 See [Color Values](Color-Values) for accepted color types.
 

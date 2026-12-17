@@ -96,6 +96,7 @@ mode_accent_enter_search "magenta"
 mode_accent_session "cyan"
 mode_accent_rename_tab "yellow"
 mode_accent_rename_pane "yellow"
+mode_accent_rename_session "yellow"
 mode_accent_prompt "green"
 mode_accent_tmux "orange"
 ```

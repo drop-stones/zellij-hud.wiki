@@ -25,6 +25,7 @@ mode_content_search "󰍉 SEARCH"
 mode_content_enter_search "󰍉 SEARCH"
 mode_content_rename_tab "󰏫 RENAME TAB"
 mode_content_rename_pane "󰏫 RENAME PANE"
+mode_content_rename_session "󰏫 RENAME SESSION"
 mode_content_session "󱂬 SESSION"
 mode_content_prompt "󰘥 PROMPT"
 mode_content_tmux "󰰣 TMUX"
@@ -74,7 +75,7 @@ tab_fullscreen_indicator "⛶"
 
 The sub-placeholders (`{index}`, `{name}`, `{sync_indicator}`, `{fullscreen_indicator}`) are each [text widgets](Widget-Types#text-widget) with active/inactive variants. They use `{content}` as the format placeholder, where `{content}` is the resolved value of the parent placeholder.
 
-When a sub-widget has empty style fields, those fields **inherit from the parent tab style**.
+Each sub-widget accepts `tab_{active,inactive}_{index,name,sync,fullscreen}_{fg,bg,attr,format}` (e.g. `tab_active_name_fg`). When a sub-widget has empty style fields, those fields **inherit from the parent tab style**.
 
 ```kdl
 // Example: powerline-style tab index badge
